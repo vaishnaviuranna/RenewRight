@@ -1,0 +1,19 @@
+/* Basic external CSS */
+body { font-family: Arial, sans-serif; background: #f8f9fa; }
+
+/* Vertical sidebar and main content */
+/* Flexbox places the sidebar beside the main content. */
+.app-layout { display: flex; min-height: 100vh; }
+/* Set sidebar width, spacing and border. */
+.sidebar { width: 220px; flex-shrink: 0; background: white; padding: 20px; border-right: 1px solid #ddd; }
+/* Display menu links vertically with equal width. */
+.sidebar a, .sidebar button { display: block; width: 100%; margin-bottom: 8px; text-align: left; }
+/* Use remaining screen width for page content. */
+.app-content { flex: 1; min-width: 0; padding: 24px; }
+
+/* Mobile layout */
+/* On small screens, stack the sidebar above the content. */
+@media (max-width: 767px) {
+    .app-layout { display: block; }
+    .sidebar { width: 100%; }
+}

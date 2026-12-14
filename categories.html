@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Page information and responsive screen settings -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RenewRight - Categories</title>
+<!-- Bootstrap provides ready-made styling -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+<!-- Connect the external project CSS -->
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<!-- Flex layout keeps sidebar and content side by side -->
+<div class="app-layout">
+<!-- Vertical navigation sidebar -->
+<aside class="sidebar">
+<h2>RenewRight</h2>
+<!-- Menu links and logout button; active page is highlighted -->
+<nav class="mb-4"><a class="btn btn-outline-primary" href="dashboard.html">Dashboard</a> <a class="btn btn-outline-primary" href="documents.html">Documents</a> <a class="btn btn-primary" aria-current="page" href="categories.html">Categories</a> <a class="btn btn-outline-primary" href="reminders.html">Reminders</a> <a class="btn btn-outline-primary" href="tools.html">Renewal Tools</a> <a class="btn btn-outline-primary" href="profile.html">Profile</a> <a class="btn btn-outline-primary" href="settings.html">Settings</a> <a class="btn btn-outline-primary" href="reports.html">Reports</a> <a class="btn btn-outline-primary" href="renewal-history.html">Renewal History</a> <button id="logout" class="btn btn-danger">Logout</button></nav>
+</aside>
+<!-- AngularJS controller displays and filters document categories -->
+<main class="app-content">
+<h3>Categories</h3><div id="app" ng-controller="CategoryController">
+<label>Search category</label><input class="form-control" ng-model="search">
+<p>{{documents.length}} documents</p>
+
+<!-- Repeat a button for each matching category -->
+<div ng-repeat="category in categories | filter:search">
+<button class="btn btn-outline-primary mb-2" ng-click="select(category)">{{category}}</button>
+</div>
+
+<!-- Show selected category only after selection -->
+<div ng-if="selected"><h4>{{selected}}</h4><p ng-repeat="item in documents | filter:{category:selected}:true">{{item.name}} - {{item.expiryDate}}</p>
+<a class="btn btn-primary" ng-href="documents.html?category={{selected}}">Manage documents</a></div></div>
+</main>
+</div>
+<!-- Load external JavaScript library -->
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+<!-- Load JavaScript module for this page -->
+<script type="module" src="js/documents.js"></script>
+</body>
+</html>

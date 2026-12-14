@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Page information and responsive screen settings -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RenewRight - Documents</title>
+<!-- Bootstrap provides ready-made styling -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+<!-- Connect the external project CSS -->
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<!-- Flex layout keeps sidebar and content side by side -->
+<div class="app-layout">
+<!-- Vertical navigation sidebar -->
+<aside class="sidebar">
+<h2>RenewRight</h2>
+<!-- Menu links and logout button; active page is highlighted -->
+<nav class="mb-4"><a class="btn btn-outline-primary" href="dashboard.html">Dashboard</a> <a class="btn btn-primary" aria-current="page" href="documents.html">Documents</a> <a class="btn btn-outline-primary" href="categories.html">Categories</a> <a class="btn btn-outline-primary" href="reminders.html">Reminders</a> <a class="btn btn-outline-primary" href="tools.html">Renewal Tools</a> <a class="btn btn-outline-primary" href="profile.html">Profile</a> <a class="btn btn-outline-primary" href="settings.html">Settings</a> <a class="btn btn-outline-primary" href="reports.html">Reports</a> <a class="btn btn-outline-primary" href="renewal-history.html">Renewal History</a> <button id="logout" class="btn btn-danger">Logout</button></nav>
+</aside>
+<!-- Document form supports adding and editing records -->
+<main class="app-content">
+<h3>Documents</h3><button type="button" class="btn btn-primary" id="add">Add document</button>
+<!-- Form inputs are read using their IDs -->
+<form id="form" hidden><h4 id="formTitle">Add document</h4><label for="name">Document name</label>
+<input class="form-control mb-2" id="name" type="text" required maxlength="60"><label>Category</label><select id="category" class="form-select"><option>Identity</option><option>Travel</option><option>Vehicle</option><option>Education</option><option>Finance</option><option>Other</option></select><label for="issue">Issue date</label>
+<input class="form-control mb-2" id="issue" type="date" required><label for="expiry">Expiry date</label>
+<input class="form-control mb-2" id="expiry" type="date" required><label for="notes">Notes</label>
+<input class="form-control mb-2" id="notes" type="text" maxlength="500"><label for="file">Attachment (JPG, PNG, PDF; max 350 KB)</label>
+
+<!-- Choose a local attachment; JavaScript checks file size and type -->
+<input class="form-control mb-2" id="file" type="file" accept="image/jpeg,image/png,application/pdf"><label><input id="reminder" type="checkbox" checked> Enable reminder</label><br><button class="btn btn-success">Save</button> <button type="button" class="btn btn-primary" id="cancel">Cancel</button></form>
+<!-- Search documents by name -->
+<label for="search">Search name</label>
+<input class="form-control mb-2" id="search" type="search" ><label>Filter category</label>
+<!-- Filter documents by category -->
+<select id="filter" class="form-select mb-2"><option value="">All</option><option>Identity</option><option>Travel</option><option>Vehicle</option><option>Education</option><option>Finance</option><option>Other</option></select>
+<!-- Responsive table; JavaScript inserts records into tbody -->
+<div class="table-responsive"><table class="table table-bordered"><thead><tr><th>Name</th><th>Category</th><th>Issue</th><th>Expiry</th><th>Status</th><th>Actions</th></tr></thead><tbody id="rows"></tbody></table></div>
+
+</main>
+</div>
+<!-- Load JavaScript module for this page -->
+<script type="module" src="js/documents.js"></script>
+</body>
+</html>
